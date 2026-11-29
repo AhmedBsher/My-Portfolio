@@ -1,662 +1,140 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
-    <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/png" sizes="32x32" href="images\icon.png">
-    <title>AhmedBsher</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ahmed Bsher | Mechanical Engineer</title>
+<meta name="description" content="Ahmed Bsher, mechanical engineering student at Alexandria University. SolidWorks CSWP and CSWA, MATLAB, mechanism and thermal design, front-end web.">
+<link rel="icon" type="image/png" href="images/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
-    <!-- Page Loader -->
-    <div id="loader">
-        <div class="loader-content">
-            <i class="fa-solid fa-gear loader-gear"></i>
-            <h2>Loading<span>...</span></h2>
-        </div>
+<div class="progress" id="progress"></div>
+<div class="xhair" id="xhair" aria-hidden="true"><span id="xy">X 0000 Y 0000</span></div>
+
+<header class="top">
+  <a href="#home" class="brand">AB<span>/</span>01</a>
+  <nav id="nav">
+    <a href="#about">About</a>
+    <a href="#journey">Journey</a>
+    <a href="#projects">Projects</a>
+    <a href="#lab">Lab</a>
+    <a href="#toolbox">Toolbox</a>
+    <a href="#contact">Contact</a>
+  </nav>
+  <button class="theme" id="theme" aria-label="Toggle light and dark theme">◐</button>
+  <button class="burger" id="burger" aria-label="Menu" aria-expanded="false">☰</button>
+</header>
+
+<main>
+<section class="hero" id="home">
+  <canvas id="gears" aria-hidden="true"></canvas>
+  <div class="hero-text">
+    <p class="tag">DWG-001 / REV A / ALEXANDRIA, EG</p>
+    <h1>Ahmed<br><em>Bsher</em></h1>
+    <p class="role">I design <span id="rotator">mechanisms</span><i class="caret"></i></p>
+    <p class="lead">Mechanical engineering student at Alexandria University. CSWP and CSWA certified in SolidWorks. I model it, calculate it, then simulate it in MATLAB. I also build the websites.</p>
+    <div class="cta">
+      <a class="btn primary" href="#projects">See the projects</a>
+      <a class="btn" href="#lab">Play with a linkage</a>
     </div>
+    <p class="hint">Move your mouse. The gears follow.</p>
+  </div>
+  <div class="stats">
+    <div><b data-count="2">2</b><span>SolidWorks certs<br>CSWA + CSWP</span></div>
+    <div><b data-count="5">5</b><span>Engineering repos<br>on GitHub</span></div>
+    <div><b>2023</b><span>Started at<br>Alexandria Univ.</span></div>
+  </div>
+</section>
 
-    <!-- Custom Cursor -->
-    <div class="cursor"></div>
-    <div class="cursor-follower"></div>
-
-    <!-- Menu Overlay -->
-    <div class="menu-overlay"></div>
-
-    <header>
-        <div class="logo-container">
-            <i class="fa-solid fa-gear logo-gear"></i>
-            <a href="#" class="logo">AHMED<span>.</span></a>
-        </div>
-        <div class="menu-btn">
-            <i class="fas fa-bars"></i>
-        </div>
-        <nav class="navigation">
-            <div class="close-nav"><i class="fas fa-xmark"></i></div>
-            <a href="#info"><i class="fa-solid fa-user-tie"></i> Info</a>
-            <a href="#experience"><i class="fa-solid fa-timeline"></i> Journey</a>
-            <a href="#services"><i class="fa-solid fa-gears"></i> Services</a>
-            <a href="#projects"><i class="fa-solid fa-diagram-project"></i> Projects</a>
-            <a href="#abilities"><i class="fa-solid fa-bolt"></i> Abilities</a>
-            <a href="#soft-skills"><i class="fa-solid fa-comments"></i> Soft Skills</a>
-            <a href="#contact"><i class="fa-solid fa-envelope"></i> Contact</a>  
-
-            <!-- Social Quick Links (Visible on Mobile) -->
-            <div class="menu-socials">
-                <a href="https://www.linkedin.com/in/ahmed-bsher-921242232/" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/AhmedBsher" target="_blank"><i class="fa-brands fa-github"></i></a>
-                <a href="https://www.facebook.com/ahmed.bsher.33046" target="_blank"><i class="fa-brands fa-facebook"></i></a>
-                <a href="https://www.instagram.com/iahmedbsher/" target="_blank"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://wa.me/qr/QNMYGNUDKIDAK1" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
-            </div>
-        </nav>
-        <div class="scroll-progress"></div>
-    </header>
-
-    <!----------------------------- Main ------------------------------>
-    <section class="main">
-        <canvas id="hero-particles"></canvas>
-        <div>
-        <h2>Hello there, <br><span>i'm Ahmed</span></h2>
-
-        <h3>
-            <div class="container">
-                <div class="text"></div>
-            </div>
-        </h3>
-
-        <br>
-            <div class="social-icons">
-                <a href="https://www.facebook.com/ahmed.bsher.33046" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-square"></i></a>
-                <a href="https://wa.me/qr/QNMYGNUDKIDAK1" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp-square"></i></a>
-                <a href="https://www.instagram.com/iahmedbsher/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram-square"></i></a>
-                <a href="https://twitter.com/ahmedbsher_" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-twitter-square"></i></a>
-                <a href="https://www.linkedin.com/in/ahmed-bsher-921242232/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
-                <a href="https://github.com/AhmedBsher" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-            </div>
-        </div>
-    </section>
-
-    <!----------------------------- Info ------------------------------>
-    <section class="info reveal" id="info">
-        <h2 class="title reveal">Info</h2>
-        <hr class="reveal">
-        <p><i>
-            I am currently a Bachelor's student in Mechanical Engineering at Alexandria University,
-            passionate about learning and acquiring new skills that align with technological advancements and market demands.
-            I am developing various skills, both academically and professionally.
-            <br>
-            Academically, I focus on areas such as numerical analysis in mechanical engineering, mechanical design, fluid mechanics, thermodynamics, and internal combustion engine mechanics.
-            <br>
-            Additionally, I am enhancing my expertise in front-end web development.
-        </i></p>
-    </section>
-
-    <!----------------------------- Experience ------------------------------>
-    <section class="experience" id="experience">
-        <h2 class="title reveal">My Journey</h2>
-        <hr class="reveal">
-        
-        <div class="timeline">
-            <!-- Timeline Item 1 -->
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-date">2020 - 2023</div>
-                <div class="timeline-content glass-card">
-                    <h3>High School Foundation</h3>
-                    <p>My journey began with a strong focus on mathematics and physics during high school. This period was crucial in shaping my analytical thinking and problem-solving mindset, laying the essential groundwork for my future pursuit of a career in engineering.</p>
-                </div>
-            </div>
-
-            <!-- Timeline Item 2 -->
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-date">2023 - Present</div>
-                <div class="timeline-content glass-card">
-                    <h3>Mechanical Engineering | Alexandria University</h3>
-                    <p>Currently pursuing a Bachelor's degree in Mechanical Engineering at Alexandria University. I dive deep into the world of Thermodynamics, Fluid Mechanics, Mechanical Design and ICEs. This academic path enhances my ability to handle complex systems and precision-driven projects.</p>
-                </div>
-            </div>
-
-            <!-- Timeline Item 3 -->
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-date">2021 - Present</div>
-                <div class="timeline-content glass-card">
-                    <h3>Front-End Web Development</h3>
-                    <p>Driven by a passion for technology, I self-taught web development to bridge the gap between engineering logic and digital creation. I specialize in building responsive, user-centric interfaces using HTML, CSS, and JavaScript, turning complex ideas into smooth digital experiences.</p>
-                </div>
-            </div>
-
-            <!-- Timeline Item 4 -->
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-date">2019 - Present</div>
-                <div class="timeline-dot pulse"></div>
-                <div class="timeline-content glass-card">
-                    <h3>Graphic & Visual Design</h3>
-                    <p>To complement my technical skills, I mastered graphic design tools like Photoshop. This allows me to craft compelling visuals and maintain a high standard of aesthetics across both mechanical blueprints and digital web platforms.</p>
-                </div>
-            </div>
-
-            <!-- Timeline Item 5 -->
-            <div class="timeline-item reveal">
-                <div class="timeline-dot"></div>
-                <div class="timeline-date">Future</div>
-                <div class="timeline-dot pulse"></div>
-                <div class="timeline-content glass-card">
-                    <h3>The Next Chapter</h3>
-                    <p>Continuously seeking challenges that bridge the gap between mechanical hardware and intelligent software solutions.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!----------------------------- Services ------------------------------>
-    <section class="cards" id="services">
-        <h2 class="title reveal">Services</h2>
-        <hr class="reveal">
-        <div class="content reveal-container">
-
-            <div class="card reveal">
-                <div class="icon">
-                    <i class="fa-solid fa-code"></i>
-                </div>
-                
-                <div class="subinfo">
-                    <h3>Web Development</h3>
-                    <p>I can build websites using HTML, CSS and JavaScript.</p>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <div class="icon">
-                    <i class="fa-solid fa-minimize"></i>
-                </div>
-                
-                <div class="subinfo">
-                    <h3>Responsive Design</h3>
-                    <p>Your website will be 100% responsive for all devices: Tablets and Smart phones.</p>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <div class="icon">
-                    <i class="fa-brands fa-creative-commons-sa"></i>
-                </div>
-                
-                <div class="subinfo">
-                    <h3>Creative Design</h3>
-                    <p>I can edit your current website by adding a new content to make it much better.</p>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <div class="icon">
-                    <i class="fa-solid fa-wand-magic-sparkles"></i>
-                </div>
-                
-                <div class="subinfo">
-                    <h3>Graphic Designer</h3>
-                    <p>Creative graphic designer with a passion for visual storytelling and a keen eye for detail.</p>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="120" height="120" viewBox="0 0 48 48">
-                        <linearGradient id="Z8bG89TnZW8~BwJjzqmnXa_r5Y16PcDkoWI_gr1" x1="22.645" x2="26.757" y1="10.881" y2="23.854" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4adddf"></stop><stop offset=".699" stop-color="#3f5352"></stop><stop offset=".863" stop-color="#442729"></stop></linearGradient><path fill="url(#Z8bG89TnZW8~BwJjzqmnXa_r5Y16PcDkoWI_gr1)" d="M21,27l-7-6c0,0,1-1.5,2.5-3s2.736-1.852,4.5-3c3.511-2.284,6.5-12,11-12L21,27z"></path><linearGradient id="Z8bG89TnZW8~BwJjzqmnXb_r5Y16PcDkoWI_gr2" x1="1" x2="37.775" y1="27.033" y2="27.033" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#4adddf"></stop><stop offset=".792" stop-color="#3f5352"></stop><stop offset="1" stop-color="#442729"></stop></linearGradient><polygon fill="url(#Z8bG89TnZW8~BwJjzqmnXb_r5Y16PcDkoWI_gr2)" points="11,33.066 1,26 14,21 21.277,26.465 14,32.066"></polygon><linearGradient id="Z8bG89TnZW8~BwJjzqmnXc_r5Y16PcDkoWI_gr3" x1="11" x2="47" y1="24" y2="24" gradientUnits="userSpaceOnUse"><stop offset=".206" stop-color="#53140f"></stop><stop offset=".3" stop-color="#84360f"></stop><stop offset=".413" stop-color="#b85b10"></stop><stop offset=".511" stop-color="#df7610"></stop><stop offset=".59" stop-color="#f68710"></stop><stop offset=".639" stop-color="#ff8d10"></stop><stop offset=".729" stop-color="#fd8a10"></stop><stop offset=".8" stop-color="#f58010"></stop><stop offset=".865" stop-color="#e86f10"></stop><stop offset=".925" stop-color="#d65811"></stop><stop offset=".982" stop-color="#c03a11"></stop><stop offset="1" stop-color="#b72f11"></stop></linearGradient><path fill="url(#Z8bG89TnZW8~BwJjzqmnXc_r5Y16PcDkoWI_gr3)" d="M32,3c5,0,13,27,15,34c0,0-7.017-6.63-11-6s-5.47,6.548-9.725,10.756C23.5,44.5,21,45,21,45	s-0.206-8.124-5-11c-2.5-1.5-5-1-5-1s6.049-2.901,9.474-8.174S28.5,3,32,3z"></path>
-                    </svg>
-                </div>
-                
-                <div class="subinfo">
-                    <h3>MATLAB Developer</h3>
-                    <p>Aspiring mechanical engineer leveraging MATLAB for numerical analysis.</p>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <div class="icon">
-                    <img width="120" height="120" src="https://img.icons8.com/external-others-pike-picture/100/external-autocad-modelling-others-pike-picture.png" alt="external-autocad-modelling-others-pike-picture"/>
-                </div>
-                
-                <div class="subinfo">
-                    <h3>AutoCAD Mechanical Designer</h3>
-                    <p>I am proficient in AutoCAD for advanced mechanical design.</p>
-                </div>
-            </div>
-
-            <div class="card reveal">
-                <div class="icon">
-                    <svg xmlns="http://www.w3.org/2000/svg" x="0px" y="0px" width="120" height="120" viewBox="0 0 48 48">
-                        <path fill="#dd2c00" d="M24,44L5,36V10l19,6V44z"></path><path fill="#a52005" d="M24,44l19-8V10l-19,6V44z"></path><path fill="#ff3d00" d="M5,10l19-6l19,6l-19,6L5,10z"></path><path fill="#fff" d="M36.538 29.214l1.645-12.583L40 16l-2.438 16.738-1.787.737-2.078-10.928-2.159 12.676L29.653 36 27 20.516l1.987-.69 1.763 11.661 2.135-13.015 1.604-.557L36.538 29.214zM16.855 31.103c0-.324-.036-.626-.109-.905-.073-.279-.206-.56-.399-.841-.193-.281-.458-.577-.794-.889-.336-.311-.766-.664-1.29-1.057-.572-.424-1.097-.864-1.577-1.319-.478-.454-.889-.931-1.232-1.431-.342-.499-.61-1.029-.803-1.59-.193-.561-.289-1.161-.289-1.801 0-.633.1-1.182.301-1.649.201-.468.485-.838.852-1.111.368-.273.809-.438 1.326-.492.519-.055 1.094.017 1.728.215.68.213 1.295.536 1.842.969.549.434 1.014.937 1.395 1.508.382.573.675 1.19.88 1.852.205.663.307 1.332.307 2.007l-2.137-.707c0-.39-.046-.764-.139-1.122-.092-.357-.234-.686-.424-.987-.19-.3-.43-.563-.719-.788-.289-.225-.629-.4-1.022-.526-.369-.119-.688-.167-.957-.144-.268.023-.491.103-.668.242-.177.138-.308.328-.392.569-.084.24-.126.516-.126.828 0 .587.208 1.145.625 1.676.418.533 1.059 1.112 1.925 1.741.682.495 1.276.99 1.779 1.485.505.497.926 1.009 1.263 1.534.337.527.588 1.077.753 1.649C18.917 30.592 19 31.201 19 31.846c0 .682-.104 1.258-.312 1.727-.207.469-.502.823-.884 1.063-.381.24-.84.36-1.378.363-.536.003-1.131-.118-1.784-.361-.579-.215-1.147-.531-1.704-.945-.555-.413-1.051-.907-1.489-1.484-.436-.575-.787-1.22-1.052-1.935C10.132 29.562 10 28.789 10 27.956l2.041.723c0 .499.066.951.199 1.357.133.406.315.765.546 1.077.232.313.506.579.824.8.318.221.662.4 1.032.534.731.266 1.283.271 1.654.014C16.668 32.204 16.855 31.75 16.855 31.103z"></path>
-                    </svg>
-                </div>
-                
-                <div class="subinfo">
-                    <h3>SolidWorks Mechanical Designer</h3>
-                    <p>I am skilled in SolidWorks for mechanical design.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!----------------------------- Projects ------------------------------>
-    <section class="projects" id="projects">
-        <h2 class="title reveal">Projects</h2>
-        <hr class="reveal">
-        
-        <!-- Project Filter -->
-        <div class="project-filter reveal">
-            <button class="filter-btn active" data-filter="all">All</button>
-            <button class="filter-btn" data-filter="web">Web Dev</button>
-            <button class="filter-btn" data-filter="mechanical">Mechanical Eng</button>
-        </div>
-
-        <div class="content reveal-container">
-
-            <!--personal finance tracker-->
-            <div class="project-card reveal" 
-                 data-category="web"
-                 data-title="Personal Finance Tracker" 
-                 data-desc="This project was aimed at enchnace my frontend skills. It's a comprehensive web application designed to help individuals track their income, expenses, and savings goals in real-time."
-                 data-stack="HTML, CSS, JavaScript, LocalStorage"
-                 data-goal="To provide a simple yet powerful tool for personal financial management and budgeting."
-                 data-features="Real-time expense tracking, Category-based spending analysis, Monthly reports, Responsive dashboard"
-                 data-demo="https://ahmedbsher.github.io/Personal-Finance-Tracke/"
-                 data-github="https://github.com/AhmedBsher/Personal-Finance-Tracke">
-                <div class="project-image">
-                    <img src="images/Personal Finance Tracker.png" />
-                </div>
-                <div class="project-info">
-                    <p class="project-category">Front-end web development</p>
-                    <strong class="project-title">
-                        <span>Personal Finance Tracker</span>
-                        <span class="more-details">View Details</span>
-                    </strong>
-                </div>
-            </div>
-
-            <!--To-Do-List-->
-            <div class="project-card reveal"
-                 data-category="web"
-                 data-title="To-Do-List"
-                 data-desc="This project was aimed at enchnace my frontend skills. It's an interactive task management application that helps users organize their daily routines and boost productivity."
-                 data-stack="HTML, CSS, JavaScript"
-                 data-goal="To eliminate task clutter and provide a clean interface for daily goal setting."
-                 data-features="Task prioritization, Drag-and-drop ordering, Persistent storage, Mobile-friendly design"
-                 data-demo="https://ahmedbsher.github.io/To-Do-List/"
-                 data-github="https://github.com/AhmedBsher/To-Do-List">
-                <div class="project-image">
-                    <img src="images/To-Do-List.png" />
-                </div>
-                <div class="project-info">
-                    <p class="project-category">Front-end web development</p>
-                    <strong class="project-title">
-                        <span>To-Do-List</span>
-                        <span class="more-details">View Details</span>
-                    </strong>
-                </div>
-            </div>
-
-            <!--Saybolt Viscometer Project-->
-            <div class="project-card reveal"
-                 data-category="mechanical"
-                 data-title="Saybolt Viscometer Project"
-                 data-desc="It's a semi-automated take on the classical Saybolt Viscometer, designed to measure the kinematic viscosity of Newtonian fluids. It precisely calculates how long it takes for a fixed volume of fluid to flow through a standard orifice, then uses that time to determine viscosity. I aimed to bring this process into the digital age with live measurements and automated calculations."
-                 data-stack="ESP32 Microcontroller, SolidWorks, MATLAB, Python, Hardware Implementation"
-                 data-goal="To build a semi-automated viscometer that can measure the kinematic viscosity of Newtonian fluids with live feedback."
-                 data-features="Semi-automated flow time measurements, Viscosity calculations with live feedback, Responsive dashboard with real-time data visualization, Standardized BOM generation"
-                 data-demo="#"
-                 data-github="https://github.com/AhmedBsher/Saybolt-Viscometer-Project">
-                <div class="project-image">
-                    <img src="images/saybolt-viscometer.jpg" />
-                </div>
-                <div class="project-info">
-                    <p class="project-category">Thermodynamic Mechanical Design</p>
-                    <strong class="project-title">
-                        <span>Saybolt Viscometer</span>
-                        <span class="more-details">View Details</span>
-                    </strong>
-                </div>
-            </div>
-
-            <!--Truck Tailgate Motion 4-Bar Mechanism Project-->
-            <div class="project-card reveal"
-                 data-category="mechanical"
-                 data-title="Truck Tailgate Motion 4-Bar Mechanism"
-                 data-desc="This project involves the design, analysis, and physical prototyping of a 4-bar linkage mechanism intended for a truck tailgate motion system. The project utilizes SolidWorks for CAD modeling, analytical calculations for kinematic analysis, and MATLAB for computational simulation and data processing."
-                 data-stack="SolidWorks, MATLAB, Analytical Calculations, CAD Modeling"
-                 data-goal="The main goal of this project is to design a 4-bar linkage mechanism for a truck tailgate that ensures smooth, controlled motion during lifting and lowering operations. The project aims to analyze the kinematic properties of the linkage, validate the design through computational simulation, and verify the theoretical results with a physical prototype."
-                 data-features="Four-bar linkage design, Kinematic analysis, Computational simulation, Physical prototyping, Stress analysis, Motion optimization"
-                 data-demo="#"
-                 data-github="https://github.com/AhmedBsher/Truck-Tailgate-Motion-4-Bar-Mechanism-Project">
-                <div class="project-image">
-                    <img src="images/truck-tilgate.png" />
-                </div>
-                <div class="project-info">
-                    <p class="project-category">Mechanical Design</p>
-                    <strong class="project-title">
-                        <span>Truck Tailgate Motion 4-Bar Mechanism</span>
-                        <span class="more-details">View Details</span>
-                    </strong>
-                </div>
-            </div>
-
-            <!--Heat Transfer Project-->
-            <div class="project-card reveal"
-                 data-category="mechanical"
-                 data-title="Heat Transfer Project"
-                 data-desc="This project consists of two main heat conduction problems (Q1 & Q2), solved using MATLAB."
-                 data-stack="MATLAB, Heat Transfer, Data Visualization"
-                 data-goal="The main goal of this project is to solve two heat conduction problems using MATLAB."
-                 data-features="Steady-state and transient scenarios, Internal heat generation, Varying boundary conditions, MATLAB simulation"
-                 data-demo="#"
-                 data-github="https://github.com/AhmedBsher/Heat_Transfer_Project">
-                <div class="project-image">
-                    <img src="images/heat-transfer.png" />
-                </div>
-                <div class="project-info">
-                    <p class="project-category">Numerical Thyrmodynamics Analysis</p>
-                    <strong class="project-title">
-                        <span>Heat Transfer Project</span>
-                        <span class="more-details">View Details</span>
-                    </strong>
-                </div>
-            </div>
-
-            <!--Future Innovation Project-->
-            <div class="project-card reveal"
-                 data-category="general"
-                 data-title="Future Innovation Project"
-                 data-desc="This project space is reserved for my next breakthrough in engineering or web development."
-                 data-stack="Coming Soon"
-                 data-goal="To explore new technologies and solve emerging engineering challenges."
-                 data-features="Innovating, Developing, Building"
-                 data-demo="#"
-                 data-github="#">
-                <div class="project-image">
-                    <div class="placeholder-img"><i class="fa-solid fa-clock fa-spin"></i></div>
-                </div>
-                <div class="project-info">
-                    <p class="project-category">Upcoming Project</p>
-                    <strong class="project-title">
-                        <span>Coming Soon</span>
-                        <span class="more-details">View Details</span>
-                    </strong>
-                </div>
-            </div>
-
-        </div>
-    </section>
-    
-    <!----------------------------- Skills ------------------------------>
-    <section class="abilities reveal" id="abilities">
-        <h2 class="title reveal">Technical Skills</h2>
-        <hr class="reveal">
-        <div class="skills-container">
-            <div class="swiper skills-slider">
-                <div class="swiper-wrapper">
-                    <!-- AutoCAD -->
-                    <div class="swiper-slide">
-                        <div class="skill-card">
-                            <div class="skill-icon"><i class="fa-solid fa-compass-drafting"></i></div>
-                            <h3>AutoCAD</h3>
-                            <div class="skill-info">
-                                <span class="percentage">70%</span>
-                                <div class="progress-bar-wrap">
-                                    <div class="progress-bar" style="width: 90%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- SolidWorks -->
-                    <div class="swiper-slide">
-                        <div class="skill-card">
-                            <div class="skill-icon"><i class="fa-solid fa-cube"></i></div>
-                            <h3>SolidWorks</h3>
-                            <div class="skill-info">
-                                <span class="percentage">95%</span>
-                                <div class="progress-bar-wrap">
-                                    <div class="progress-bar" style="width: 85%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- MATLAB -->
-                    <div class="swiper-slide">
-                        <div class="skill-card">
-                            <div class="skill-icon"><i class="fa-solid fa-square-root-variable"></i></div>
-                            <h3>MATLAB</h3>
-                            <div class="skill-info">
-                                <span class="percentage">80%</span>
-                                <div class="progress-bar-wrap">
-                                    <div class="progress-bar" style="width: 80%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- EES -->
-                    <div class="swiper-slide">
-                        <div class="skill-card">
-                            <div class="skill-icon"><i class="fa-solid fa-calculator"></i></div>
-                            <h3>EES</h3>
-                            <div class="skill-info">
-                                <span class="percentage">95%</span>
-                                <div class="progress-bar-wrap">
-                                    <div class="progress-bar" style="width: 75%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Web Development -->
-                    <div class="swiper-slide">
-                        <div class="skill-card">
-                            <div class="skill-icon"><i class="fa-solid fa-code"></i></div>
-                            <h3>Web Dev (HTML/CSS/JS)</h3>
-                            <div class="skill-info">
-                                <span class="percentage">90%</span>
-                                <div class="progress-bar-wrap">
-                                    <div class="progress-bar" style="width: 85%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Photoshop -->
-                    <div class="swiper-slide">
-                        <div class="skill-card">
-                            <div class="skill-icon"><i class="fa-solid fa-image-portrait"></i></div>
-                            <h3>Photoshop</h3>
-                            <div class="skill-info">
-                                <span class="percentage">85%</span>
-                                <div class="progress-bar-wrap">
-                                    <div class="progress-bar" style="width: 70%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                     <!-- ANSYS -->
-                    <div class="swiper-slide">
-                        <div class="skill-card">
-                            <div class="skill-icon"><i class="fa-solid fa-atom"></i></div>
-                            <h3>ANSYS</h3>
-                            <div class="skill-info">
-                                <span class="percentage">75%</span>
-                                <div class="progress-bar-wrap">
-                                    <div class="progress-bar" style="width: 80%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Arduino -->
-                    <div class="swiper-slide">
-                        <div class="skill-card">
-                            <div class="skill-icon"><i class="fa-solid fa-microchip"></i></div>
-                            <h3>Arduino/ESP32</h3>
-                            <div class="skill-info">
-                                <span class="percentage">65%</span>
-                                <div class="progress-bar-wrap">
-                                    <div class="progress-bar" style="width: 90%"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div> 
-                <!-- Navigation -->
-                <div class="swiper-button-next"></div>
-                <div class="swiper-button-prev"></div>
-                <!-- Pagination -->
-                <div class="swiper-pagination"></div>
-            </div>
-        </div>
-    </section>
-
-    <!----------------------------- Soft Skills ------------------------------>
-    <section class="soft-skills reveal" id="soft-skills">
-        <div class="circle-container">
-            <div class="center reveal">
-                <span class="center-title">Soft Skills</span>
-                <span class="center-desc"></span>
-            </div>
-            <div class="item" style="--i:0;">Stress Management</div>
-            <div class="item" style="--i:1;">Communication Skills</div>
-            <div class="item" style="--i:2;">Interpersonal Skills</div>
-            <div class="item" style="--i:3;">Public Speaking</div>
-            <div class="item" style="--i:4;">Leadership</div>
-            <div class="item" style="--i:5;">Conflict Management</div>
-            <div class="item" style="--i:6;">Decision Making</div>
-            <div class="item" style="--i:7;">Time Management</div>
-        </div>
-    </section>
-
-    <!----------------------------- Contact ------------------------------>
-    <section class="contact-cards" id="contact">
-        <h2 class="title reveal">Get In Touch</h2>
-        <hr class="reveal">
-        
-        <div class="contact-container reveal-container">
-            <!-- Contact Info -->
-            <div class="contact-info">
-                <div class="card glass-card reveal">
-                    <div class="icon animated-icon"><i class="fa-solid fa-phone"></i></div>
-                    <div class="info">
-                        <h3>Phone</h3>
-                        <a href="tel:+201024015110">+201024015110</a>
-                    </div>
-                </div>
-                <div class="card glass-card reveal">
-                    <div class="icon animated-icon"><i class="fa-solid fa-envelope"></i></div>
-                    <div class="info">
-                        <h3>Email</h3>
-                        <a href="mailto:ahmedbsher999@gmail.com">ahmedbsher999@gmail.com</a>
-                    </div>
-                </div>
-                <div class="card glass-card reveal">
-                    <div class="icon animated-icon"><i class="fa-solid fa-location-dot"></i></div>
-                    <div class="info">
-                        <h3>Location</h3>
-                        <a style="cursor: default; text-decoration: none;">Alexandria, Egypt</a>
-                    </div>
-                </div>
-                <!-- Social Connections -->
-                <div class="social-connect reveal">
-                    <h3>Connect with me</h3>
-                    <div class="social-links">
-                        <a href="https://www.facebook.com/ahmed.bsher.33046" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook"></i></a>
-                        <a href="https://wa.me/qr/QNMYGNUDKIDAK1" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp"></i></a>
-                        <a href="https://www.instagram.com/iahmedbsher/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram"></i></a>
-                        <a href="https://twitter.com/ahmedbsher_" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-twitter"></i></a>
-                        <a href="https://www.linkedin.com/in/ahmed-bsher-921242232/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
-                        <a href="https://github.com/AhmedBsher" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Contact Form -->
-            <form action="https://formspree.io/f/mbdwedye" method="POST" class="contact-form reveal" novalidate>
-                <div class="input-container">
-                    <input type="text" id="name" name="name" required>
-                    <label for="name">Your Name</label>
-                    <span class="error-message"></span>
-                    <span class="validation-icon"></span>
-                </div>
-                <div class="input-container">
-                    <input type="email" id="email" name="email" required>
-                    <label for="email">Your Email</label>
-                    <span class="error-message"></span>
-                    <span class="validation-icon"></span>
-                </div>
-                <div class="input-container">
-                    <textarea id="message" name="message" rows="5" required></textarea>
-                    <label for="message">Your Message</label>
-                    <span class="error-message"></span>
-                    <span class="validation-icon"></span>
-                </div>
-                <button type="submit" class="submit-btn">
-                    <span>Send Message</span>
-                    <i class="fa-solid fa-paper-plane"></i>
-                </button>
-            </form>
-        </div>
-    </section>
-
-    <a href="#" id="back-to-top" title="Back to Top">↑</a>
-
-    <!----------------------------- Footer ------------------------------>
-    <footer class="footer">
-    <p class="footer-title">Copyrights @ <span>Ahmed Bsher</span></p>
-        <div class="social-icons-">
-            <a href="https://www.facebook.com/ahmed.bsher.33046" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-facebook-square"></i></a>
-            <a href="https://wa.me/qr/QNMYGNUDKIDAK1" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-whatsapp-square"></i></a>
-            <a href="https://www.instagram.com/iahmedbsher/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-instagram-square"></i></a>
-            <a href="https://twitter.com/ahmedbsher_" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-twitter-square"></i></a>
-            <a href="https://www.linkedin.com/in/ahmed-bsher-921242232/" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-linkedin"></i></a>
-            <a href="https://github.com/AhmedBsher" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-github"></i></a>
-        </div>
-    </footer>
-      
-    <!----------------------------- Project Modal ------------------------------>
-    <div id="project-modal" class="modal">
-        <div class="modal-overlay"></div>
-        <div class="modal-content">
-            <span class="close-modal">&times;</span>
-            <div class="modal-body">
-                <h2 id="modal-title">Project Title</h2>
-                <p id="modal-desc" class="short-desc">Short description of the project goes here.</p>
-                
-                <div class="modal-section">
-                    <h4>Tech Stack</h4>
-                    <div id="modal-stack" class="tech-stack-badges">
-                        <!-- Badges will be injected here -->
-                    </div>
-                </div>
-
-                <div class="modal-section">
-                    <h4>Project Goal</h4>
-                    <p id="modal-goal">The purpose behind this project.</p>
-                </div>
-
-                <div class="modal-section">
-                    <h4>Key Features</h4>
-                    <ul id="modal-features">
-                        <!-- Features will be injected here -->
-                    </ul>
-                </div>
-
-                <div class="modal-footer">
-                    <a href="#" id="modal-demo" target="_blank" class="modal-btn demo-btn">Live Demo <i class="fa-solid fa-external-link"></i></a>
-                    <a href="#" id="modal-github" target="_blank" class="modal-btn github-btn">GitHub Repository <i class="fa-brands fa-github"></i></a>
-                </div>
-            </div>
-        </div>
+<section class="sec" id="about">
+  <h2 class="title"><i>01</i> About</h2>
+  <div class="grid2">
+    <p class="big reveal">Bachelor's student in <mark>Mechanical Engineering</mark> at Alexandria University. I like problems where the math, the CAD model and the physical part all have to agree.</p>
+    <div class="reveal">
+      <p>Academically I focus on numerical analysis, mechanical design, fluid mechanics, thermodynamics and internal combustion engines. Outside class I keep sharpening front-end web development, which I taught myself starting in 2021.</p>
+      <p>I am looking for a summer internship in Alexandria or remote.</p>
     </div>
+  </div>
+</section>
 
-    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
-    <script src="scripts.js"></script>
+<section class="sec" id="journey">
+  <h2 class="title"><i>02</i> Journey</h2>
+  <div class="rail" id="rail">
+    <div class="rail-line"><div id="rail-fill"></div></div>
+    <article class="step reveal"><time>2019 - now</time><h3>Graphic and visual design</h3><p>Photoshop and visual design, used for both mechanical drawings and web pages.</p></article>
+    <article class="step reveal"><time>2020 - 2023</time><h3>High school</h3><p>A strong focus on mathematics and physics. It built the analytical habits engineering runs on.</p></article>
+    <article class="step reveal"><time>2021 - now</time><h3>Front-end web development</h3><p>Self-taught. Responsive interfaces in HTML, CSS and JavaScript. Meta Front-End certificate.</p></article>
+    <article class="step reveal"><time>2023 - now</time><h3>Mechanical Engineering, Alexandria University</h3><p>Thermodynamics, fluid mechanics, mechanical design and combustion engines.</p></article>
+    <article class="step reveal now"><time>Next</time><h3>Summer 2027 internship</h3><p>Where mechanical hardware meets smart software.</p></article>
+  </div>
+</section>
+
+<section class="sec" id="projects">
+  <h2 class="title"><i>03</i> Projects</h2>
+  <div class="filters" id="filters">
+    <button class="on" data-f="all">All</button>
+    <button data-f="mechanical">Mechanical</button>
+    <button data-f="web">Web</button>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="sec" id="lab">
+  <h2 class="title"><i>04</i> Lab: four-bar linkage</h2>
+  <p class="sub">The same mechanism family as my truck tailgate project. Drag the amber crank, or press play.</p>
+  <div class="lab">
+    <canvas id="linkage" width="900" height="460" aria-label="Interactive four-bar linkage"></canvas>
+    <div class="panel">
+      <label>Crank length <output id="o1">60</output> mm<input type="range" id="r1" min="30" max="90" value="60"></label>
+      <label>Coupler length <output id="o2">150</output> mm<input type="range" id="r2" min="100" max="220" value="150"></label>
+      <label>Rocker length <output id="o3">110</output> mm<input type="range" id="r3" min="60" max="170" value="110"></label>
+      <button class="btn" id="play">Pause</button>
+      <p class="read" id="read">Crank 0°<br>Rocker 0°</p>
+      <p class="note" id="note"></p>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="toolbox">
+  <h2 class="title"><i>05</i> Toolbox</h2>
+  <div class="tools" id="tools"></div>
+  <p class="sub" id="toolinfo">Hover or tap a tool.</p>
+</section>
+
+<section class="sec contact" id="contact">
+  <h2 class="title"><i>06</i> Contact</h2>
+  <p class="big">Have an internship, a design problem or a website to build?</p>
+  <a class="mail" href="mailto:ahmedbsher999@gmail.com">ahmedbsher999@gmail.com</a>
+  <div class="links">
+    <a href="https://www.linkedin.com/in/ahmed-bsher-921242232/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/AhmedBsher" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://grabcad.com/ahmed.bsher-2/models" target="_blank" rel="noopener">GrabCAD</a>
+    <a href="https://www.upwork.com/freelancers/~0196e346258c727cff" target="_blank" rel="noopener">Upwork</a>
+  </div>
+</section>
+</main>
+
+<footer>© <span id="yr"></span> Ahmed Bsher. Drawn and coded by hand.</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="m-title">
+    <button class="x" id="m-close" aria-label="Close">×</button>
+    <p class="tag" id="m-cat"></p>
+    <h3 id="m-title"></h3>
+    <img id="m-img" alt="" hidden>
+    <p id="m-desc"></p>
+    <dl>
+      <dt>Goal</dt><dd id="m-goal"></dd>
+      <dt>Stack</dt><dd id="m-stack" class="chips"></dd>
+      <dt>Features</dt><dd><ul id="m-feat"></ul></dd>
+    </dl>
+    <div class="cta" id="m-links"></div>
+  </div>
+</div>
+<script src="scripts.js"></script>
 </body>
 </html>
